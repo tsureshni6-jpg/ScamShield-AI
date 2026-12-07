@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield AI | Security Intelligence</title>
+
+    <style>
+        :root {
+            --background: #080d19;
+            --panel: #111a2c;
+            --panel-light: #172238;
+            --border: #25334b;
+            --text: #f1f5f9;
+            --muted: #93a4bd;
+            --blue: #48b7ff;
+            --green: #43e6ad;
+            --red: #ff657a;
+            --yellow: #ffd166;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            padding: 28px 20px;
+            background: #0c1424;
+            border-right: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 38px;
+        }
+
+        .nav-label {
+            color: #657892;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 25px 0 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px;
+            margin: 7px 0;
+            text-decoration: none;
+            color: #b8c5d9;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: var(--blue);
+            background: #14253c;
+        }
+
+        .sidebar-note {
+            margin-top: 45px;
+            padding: 14px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .status {
+            padding: 10px 14px;
+            background: #102a29;
+            color: var(--green);
+            border: 1px solid #24534c;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .section-heading {
+            margin: 32px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: 800;
+            margin: 15px 0 7px;
+        }
+
+        .blue {
+            color: var(--blue);
+        }
+
+        .green {
+            color: var(--green);
+        }
+
+        .red {
+            color: var(--red);
+        }
+
+        .yellow {
+            color: var(--yellow);
+        }
+
+        .analyzer {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+            gap: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 17px;
+            margin-top: 12px;
+            resize: vertical;
+            background: #091222;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        textarea:focus {
+            outline: 1px solid var(--blue);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 18px;
+            margin-top: 15px;
+            background: var(--blue);
+            color: #07111f;
+            font-weight: 800;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .button:hover {
+            opacity: 0.85;
+        }
+
+        .button-secondary {
+            background: var(--panel-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            color: #c3d0e3;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .result-card {
+            margin-top: 22px;
+            padding: 24px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .result-title {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .result-title.scam {
+            color: var(--red);
+        }
+
+        .result-title.safe {
+            color: var(--green);
+        }
+
+        .risk-layout {
+            display: grid;
+            grid-template-columns: 170px minmax(0, 1fr);
+            align-items: center;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .risk-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 9px solid var(--blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .risk-circle strong {
+            font-size: 34px;
+        }
+
+        .risk-circle span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .risk-meter {
+            height: 9px;
+            background: #26334a;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .risk-meter-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .risk-low {
+            background: var(--green);
+        }
+
+        .risk-medium {
+            background: var(--yellow);
+        }
+
+        .risk-high {
+            background: #ff984f;
+        }
+
+        .risk-critical {
+            background: var(--red);
+        }
+
+        .result-section {
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .result-section h3 {
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 11px;
+            margin: 4px;
+            border-radius: 7px;
+            background: #38212b;
+            border: 1px solid #633444;
+            color: #ff9bad;
+            font-size: 12px;
+        }
+
+        .indicator-category {
+            color: var(--blue);
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .url-box {
+            background: #0a1323;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 9px;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .url-text {
+            color: var(--blue);
+        }
+
+        .recommendations li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #c8d4e6;
+            font-size: 13px;
+        }
+
+        .notice {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid #594c29;
+            background: #282316;
+            color: #f6d98c;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 11px;
+        }
+
+        .badge-scam {
+            color: var(--red);
+            background: #351c28;
+        }
+
+        .badge-safe {
+            color: var(--green);
+            background: #153329;
+        }
+
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+        footer {
+            padding: 30px 0 5px;
+            color: #71819b;
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .analyzer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-note {
+                margin-top: 15px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 23px;
+            }
+
+            .risk-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-circle {
+                width: 130px;
+                height: 130px;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">🛡 ScamShield AI</div>
+
+        <div class="brand-subtitle">
+            DIGITAL RISK INTELLIGENCE
+        </div>
+
+        <div class="nav-label">Workspace</div>
+
+        <a class="nav-link active" href="#dashboard">
+            ◈ Dashboard
+        </a>
+
+        <a class="nav-link" href="#analyzer">
+            ◎ Message Analyzer
+        </a>
+
+        <a class="nav-link" href="#results">
+            ◉ Analysis Results
+        </a>
+
+        <a class="nav-link" href="#history">
+            ▤ Scan History
+        </a>
+
+        <div class="sidebar-note">
+            <strong>Security reminder</strong>
+            <br><br>
+            Never share your OTP, password, banking PIN,
+            or confidential financial information.
+        </div>
+
+    </aside>
+
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>
+                    AI-powered message analysis and risk intelligence
+                </p>
+            </div>
+
+            <div class="status">
+                ● Prototype Ready
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="card">
+                <div class="stat-label">TOTAL SCANS</div>
+
+                <div class="stat-number blue">
+                    {{ stats.total_scans }}
+                </div>
+
+                <div class="stat-label">
+                    Messages analyzed
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="stat-label">POTENTIAL SCAMS</div>
+
+                <div class="stat-number red">
+                    {{ stats.scam_count }}
+                </div>
+
+                <div class="stat-label">
+                    Flagged by prototype
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="stat-label">NO STRONG SIGNALS</div>
+
+                <div class="stat-number green">
+                    {{ stats.safe_count }}
+                </div>
+
+                <div class="stat-label">
+                    Not strongly flagged
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="stat-label">AVERAGE RISK SCORE</div>
+
+                <div class="stat-number yellow">
+                    {{ stats.average_risk }}/100
+                </div>
+
+                <div class="stat-label">
+                    Across recorded scans
+                </div>
+            </div>
+
+        </section>
+        <!-- RISK ANALYTICS DASHBOARD -->
+
+<section id="analytics">
+
+    <div class="section-heading">
+        <h2>📊 Risk Analytics Dashboard</h2>
+        <p>Visual overview of recorded message classifications and risk levels.</p>
+    </div>
+
+    <div class="analyzer">
+
+        <!-- SCAM VS SAFE CHART -->
+        <div class="card">
+            <h3>Scam vs Safe Messages</h3>
+            <p class="stat-label">Classification of all recorded scans</p>
+
+            <canvas id="classificationChart"
+                    height="250"></canvas>
+        </div>
+
+        <!-- RISK LEVEL CHART -->
+        <div class="card">
+            <h3>Risk Level Distribution</h3>
+            <p class="stat-label">Recorded scans grouped by risk level</p>
+
+            <canvas id="riskChart"
+                    height="250"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END RISK ANALYTICS DASHBOARD -->
+
+
+        <!-- MESSAGE ANALYZER -->
+
+        <section id="analyzer">
+
+            <div class="section-heading">
+                <h2>Message Intelligence Analyzer</h2>
+
+                <p>
+                    Paste an SMS, email text, or suspicious message
+                    to analyze its text patterns and URLs.
+                </p>
+            </div>
+
+
+            <div class="analyzer">
+
+                <div class="card">
+
+                    <form method="POST" action="#results">
+
+                        <label for="message">
+                            Message content
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            maxlength="5000"
+                            required
+                            placeholder="Paste your suspicious message here..."
+                        >{{ message }}</textarea>
+
+                        <button
+                            class="button full-width"
+                            type="submit"
+                        >
+                            🔍 Analyze Message
+                        </button>
+
+                    </form>
+
+                    <button
+                        class="button button-secondary full-width"
+                        type="button"
+                        onclick="fillExample()"
+                    >
+                        Load Example Message
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Analysis Capabilities</h3>
+
+                    <ul class="feature-list">
+
+                        <li>
+                            🤖 <strong>AI classification</strong>
+                            <br>
+                            Text classification using a trained model.
+                        </li>
+
+                        <li>
+                            📊 <strong>Risk scoring</strong>
+                            <br>
+                            Prototype score based on model and warning signals.
+                        </li>
+
+                        <li>
+                            🔍 <strong>Indicator matching</strong>
+                            <br>
+                            Searches for selected suspicious phrases.
+                        </li>
+
+                        <li>
+                            🔗 <strong>URL pattern checks</strong>
+                            <br>
+                            Extracts URLs and checks basic warning patterns.
+                        </li>
+
+                        <li>
+                            🗂 <strong>Scan history</strong>
+                            <br>
+                            Stores scan summaries in a local database.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS RESULTS -->
+
+        {% if analysis %}
+
+        <section id="results">
+
+            <div class="section-heading">
+                <h2>Analysis Report</h2>
+
+                <p>
+                    Results for the message you submitted.
+                </p>
+            </div>
+
+
+            <div class="result-card">
+
+                <h2 class="result-title
+                    {% if analysis.prediction == 'scam' %}
+                        scam
+                    {% else %}
+                        safe
+                    {% endif %}
+                ">
+                    {% if analysis.prediction == 'scam' %}
+                        ⚠️
+                    {% else %}
+                        ✓
+                    {% endif %}
+
+                    {{ analysis.result }}
+                </h2>
+
+
+                <div class="risk-layout">
+
+                    <div
+                        class="risk-circle"
+                        style="
+                        {% if analysis.risk_level == 'Low' %}
+                            border-color: var(--green);
+                        {% elif analysis.risk_level == 'Medium' %}
+                            border-color: var(--yellow);
+                        {% elif analysis.risk_level == 'High' %}
+                            border-color: #ff984f;
+                        {% else %}
+                            border-color: var(--red);
+                        {% endif %}
+                        "
+                    >
+
+                        <strong>
+                            {{ analysis.risk_score }}
+                        </strong>
+
+                        <span>RISK SCORE / 100</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <p class="stat-label">
+                            ASSIGNED RISK LEVEL
+                        </p>
+
+                        <h2>
+                            {{ analysis.risk_level }}
+                        </h2>
+
+                        <div class="risk-meter">
+
+                            <div
+                                class="risk-meter-fill
+                                {% if analysis.risk_level == 'Low' %}
+                                    risk-low
+                                {% elif analysis.risk_level == 'Medium' %}
+                                    risk-medium
+                                {% elif analysis.risk_level == 'High' %}
+                                    risk-high
+                                {% else %}
+                                    risk-critical
+                                {% endif %}"
+                                style="width: {{ analysis.risk_score }}%;"
+                            ></div>
+
+                        </div>
+
+                        <p class="stat-label">
+                            Prototype risk score; not a verified probability.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUSPICIOUS INDICATORS -->
+
+                <div class="result-section">
+
+                    <h3>🔍 Suspicious Indicators</h3>
+
+                    {% if analysis.indicators %}
+
+                        {% for item in analysis.indicators %}
+
+                            <div class="indicator-category">
+                                {{ item.category }}
+                            </div>
+
+                            {% for word in item.matches %}
+
+                                <span class="tag">
+                                    {{ word }}
+                                </span>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="stat-label">
+                            No predefined suspicious phrases detected.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- URL ANALYSIS -->
+
+                <div class="result-section">
+
+                    <h3>🔗 URL Risk Analysis</h3>
+
+                    {% if analysis.url_findings %}
+
+                        {% for item in analysis.url_findings %}
+
+                            <div class="url-box">
+
+                                <div class="url-text">
+                                    {{ item.url }}
+                                </div>
+
+                                {% if item.reasons %}
+
+                                    <ul>
+                                        {% for reason in item.reasons %}
+
+                                            <li>{{ reason }}</li>
+
+                                        {% endfor %}
+                                    </ul>
+
+                                {% else %}
+
+                                    <p class="green">
+                                        No configured warning patterns detected.
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="stat-label">
+                            No URLs detected in this message.
+                        </p>
+
+                    {% endif %}
+
+                    <p class="stat-label">
+                        URL checks are heuristic only. No live website
+                        reputation or malware database is queried.
+                    </p>
+
+                </div>
+
+
+                <!-- RECOMMENDATIONS -->
+
+                <div class="result-section">
+
+                    <h3>🛡 Safety Recommendations</h3>
+
+                    <ul class="recommendations">
+
+                        {% for recommendation in analysis.recommendation %}
+
+                            <li>{{ recommendation }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+
+                <div class="notice">
+                    ⚠ This is a prototype. A low score does not prove
+                    that a message is safe. Independently verify
+                    unexpected requests, payment instructions, and links.
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- SCAN HISTORY -->
+
+        <section id="history">
+
+            <div class="section-heading">
+
+                <h2>Recent Scan History</h2>
+
+                <p>
+                    The latest 10 scan summaries stored in the local database.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                {% if history %}
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Scan ID</th>
+                                    <th>Classification</th>
+                                    <th>Risk Score</th>
+                                    <th>Risk Level</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for item in history %}
+
+                                    <tr>
+
+                                        <td>#{{ item.id }}</td>
+
+                                        <td>
+
+                                            {% if item.prediction == 'scam' %}
+
+                                                <span class="badge badge-scam">
+                                                    Potential Scam
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge badge-safe">
+                                                    No Strong Signals
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+                                            {{ item.risk_score }}/100
+                                        </td>
+
+                                        <td>
+                                            {{ item.risk_level }}
+                                        </td>
+
+                                        <td>
+                                            {{ item.scanned_at }}
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="/clear-history"
+                        onsubmit="return confirm('Clear all scan history?');"
+                    >
+
+                        <button
+                            class="button button-secondary"
+                            type="submit"
+                        >
+                            Clear Scan History
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <div class="empty">
+                        No scan history yet. Analyze a message to get started.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            SCAMSHIELD AI · DIGITAL SCAM PREVENTION PROTOTYPE
+
+            <br>
+
+            Built with Python, Flask, Scikit-learn, SQLite, HTML and CSS.
+
+            <br>
+
+            Model performance and risk scores require validation
+            on a larger, representative dataset before real-world use.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+    function fillExample() {
+
+        const examples = [
+            "URGENT! Your bank account will be blocked today. Verify your OTP immediately.",
+            "Hey, are you coming to college tomorrow?",
+            "Congratulations! You won a cash prize. Click this link to claim now: http://example.com/claim"
+        ];
+
+        const messageBox = document.getElementById("message");
+
+        const currentMessage = messageBox.value.trim();
+
+        let nextMessage = examples[0];
+
+        if (currentMessage === examples[0]) {
+            nextMessage = examples[1];
+        } else if (currentMessage === examples[1]) {
+            nextMessage = examples[2];
+        }
+
+        messageBox.value = nextMessage;
+    }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Scam vs Safe Doughnut Chart
+    const classificationCanvas =
+        document.getElementById("classificationChart");
+
+    if (classificationCanvas) {
+        new Chart(classificationCanvas, {
+            type: "doughnut",
+            data: {
+                labels: ["Potential Scams", "No Strong Signals"],
+                datasets: [{
+                    data: JSON.parse('{{ classification_chart | tojson }}'),
+                    backgroundColor: ["#ff657a", "#43e6ad"],
+                    borderColor: "#111a2c",
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            color: "#f1f5f9",
+                            padding: 20
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Risk Level Bar Chart
+    const riskCanvas = document.getElementById("riskChart");
+
+    if (riskCanvas) {
+        new Chart(riskCanvas, {
+            type: "bar",
+            data: {
+                labels: ["Low", "Medium", "High", "Critical"],
+                datasets: [{
+                    label: "Number of Scans",
+                    data: JSON.parse('{{ risk_chart | tojson }}'),
+                    
+                    backgroundColor: [
+                        "#43e6ad",
+                        "#ffd166",
+                        "#ff984f",
+                        "#ff657a"
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#f1f5f9",
+                            precision: 0
+                        },
+                        grid: {
+                            color: "#25334b"
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: "#f1f5f9"
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#f1f5f9"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+
+
+</body>
+
+</html>

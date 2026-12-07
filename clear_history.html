@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan History Cleared</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #080d19;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            background: #111a2c;
+            border: 1px solid #25334b;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #43e6ad;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: #48b7ff;
+            color: #07111f;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>✓ History Cleared</h1>
+
+        <p>All saved scan summaries have been deleted.</p>
+
+        <a href="/">Return to Dashboard</a>
+
+    </div>
+
+    <script>
+        window.setTimeout(function () {
+            window.location.replace("/");
+        }, 2500);
+    </script>
+
+</body>
+</html>
